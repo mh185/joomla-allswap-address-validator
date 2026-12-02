@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_ALLSWAP_VALIDATOR</name>
+    <author>AllSwap Team</author>
+    <creationDate>2026-12-02</creationDate>
+    <copyright>Copyright (C) 2026 AllSwap Team. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE</license>
+    <authorEmail>yaobawu66@gmail.com</authorEmail>
+    <authorUrl>https://allswap.io/</authorUrl>
+    <version>1.0.0</version>
+    <description>MOD_ALLSWAP_VALIDATOR_XML_DESCRIPTION</description>
+    <files>
+        <filename module="mod_allswap_validator">mod_allswap_validator.php</filename>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <updateservers>
+        <server type="extension" priority="1" name="AllSwap Address Validator Updates">https://raw.githubusercontent.com/mh185/joomla-allswap-address-validator/main/updates.xml</server>
+    </updateservers>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="default_chain"
+                    type="list"
+                    label="MOD_ALLSWAP_VALIDATOR_FIELD_CHAIN_LABEL"
+                    description="MOD_ALLSWAP_VALIDATOR_FIELD_CHAIN_DESC"
+                    default="evm">
+                    <option value="evm">EVM (ETH / BSC / Polygon / Arbitrum)</option>
+                    <option value="btc">Bitcoin (BTC)</option>
+                    <option value="sol">Solana (SOL)</option>
+                    <option value="trx">TRON (TRX)</option>
+                    <option value="xrp">XRP Ledger (XRP)</option>
+                    <option value="xlm">Stellar (XLM)</option>
+                    <option value="ton">TON (TON)</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
