@@ -1,0 +1,22 @@
+name: Build Joomla Module Zip
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package mod_allswap_validator.zip
+        run: |
+          cp LICENSE mod_allswap_validator/LICENSE
+          cp mod_allswap_validator/language/en-GB/mod_allswap_validator.ini mod_allswap_validator/language/en-GB/mod_allswap_validator.sys.ini
+          cd mod_allswap_validator
+          zip -r ../mod_allswap_validator.zip .
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" mod_allswap_validator.zip --clobber
